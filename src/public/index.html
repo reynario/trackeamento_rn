@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackHub</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="logo">⚡ TrackHub</div>
+  <nav>
+    <a href="#/overview"  class="nav-link" data-page="overview">  <span class="icon">📊</span> Visão Geral</a>
+    <a href="#/events"    class="nav-link" data-page="events">    <span class="icon">⚡</span> Eventos</a>
+    <a href="#/sources"   class="nav-link" data-page="sources">   <span class="icon">🔗</span> Origens</a>
+    <a href="#/pages"     class="nav-link" data-page="pages">     <span class="icon">📄</span> Páginas</a>
+    <a href="#/conversions" class="nav-link" data-page="conversions"><span class="icon">💰</span> Conversões</a>
+    <a href="#/leads"     class="nav-link" data-page="leads">     <span class="icon">👤</span> Leads</a>
+    <a href="#/rules"     class="nav-link" data-page="rules">     <span class="icon">⚙️</span> Regras</a>
+    <a href="#/sites"     class="nav-link" data-page="sites">     <span class="icon">🌐</span> Sites</a>
+  </nav>
+  <div class="site-selector">
+    <select id="site-select">
+      <option value="">Selecionar site...</option>
+    </select>
+  </div>
+</aside>
+
+<main id="main">
+  <div id="page-content">
+    <div class="empty"><div class="icon">⚡</div><p>Selecione um site para começar</p></div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
