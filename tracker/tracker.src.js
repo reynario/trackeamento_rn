@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var script = document.currentScript;
+  var script = document.currentScript || document.querySelector('script[data-api-key]');
   var API_KEY = script ? script.getAttribute('data-api-key') : null;
   var ENDPOINT = script ? (script.getAttribute('data-endpoint') || 'https://api.trackhub.io/api/events') : 'https://api.trackhub.io/api/events';
 

@@ -6,6 +6,10 @@ function isUuid(val) {
 }
 
 export function validateEvent(req, res, next) {
+  if (!req.body || typeof req.body !== 'object') {
+    return res.status(400).json({ error: 'Missing or invalid request body' });
+  }
+
   const { site_id, visitor_id, session_id, event_type } = req.body;
 
   if (!site_id || !visitor_id || !session_id || !event_type) {

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { query, queryOne } from '../db/query.js';
+import config from '../config.js';
 
 const router = Router();
 
@@ -56,8 +57,17 @@ router.get('/:id/snippet', async (req, res) => {
   const site = await queryOne('SELECT id, name, api_key FROM sites WHERE id = $1', [req.params.id]);
   if (!site) return res.status(404).json({ error: 'Site not found' });
 
-  const endpoint = `${req.protocol}://${req.get('host')}/api/events`;
-  const snippet = `<!-- TrackHub: ${site.name} -->\n<script src="${req.protocol}://${req.get('host')}/tracker.min.js" data-api-key="${site.api_key}" data-endpoint="${endpoint}" async></script>`;
+  const base = config.publicUrl || `${req.protocol}://${req.get('host')}`;
+  const endpoint = `${base}/api/events`;
+  const snippet = [
+    `<!-- TrackHub: ${site.name} -->`,
+    '<script',
+    `  src="${base}/tracker.min.js"`,
+    `  data-api-key="${site.api_key}"`,
+    `  data-endpoint="${endpoint}"`,
+    '  async',
+    '></script>',
+  ].join('\n');
 
   res.json({ snippet, api_key: site.api_key });
 });

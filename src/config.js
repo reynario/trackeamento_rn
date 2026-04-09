@@ -11,6 +11,7 @@ const config = Object.freeze({
   databaseUrl: require_env('DATABASE_URL'),
   adminUser: process.env.ADMIN_USER || 'admin',
   adminPass: process.env.ADMIN_PASS || 'changeme',
+  publicUrl: process.env.PUBLIC_URL || null,
 });
 
 export default config;

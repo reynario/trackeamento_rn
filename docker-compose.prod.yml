@@ -1,0 +1,52 @@
+services:
+  tracker_db:
+    image: postgres:16-alpine
+    container_name: tracker_rn_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${TRACKER_DB_NAME}
+      POSTGRES_USER: ${TRACKER_DB_USER}
+      POSTGRES_PASSWORD: ${TRACKER_DB_PASSWORD}
+    volumes:
+      - tracker_rn_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TRACKER_DB_USER} -d ${TRACKER_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tracker_internal
+
+  tracker_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tracker_rn_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      tracker_db:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=agencia_ai_default
+      - traefik.http.routers.tracker_rn.rule=Host(`tracker.rndigitalmidia.com.br`)
+      - traefik.http.routers.tracker_rn.entrypoints=websecure
+      - traefik.http.routers.tracker_rn.tls=true
+      - traefik.http.routers.tracker_rn.tls.certresolver=letsencrypt
+      - traefik.http.services.tracker_rn.loadbalancer.server.port=3000
+    networks:
+      - tracker_internal
+      - traefik_public
+
+networks:
+  tracker_internal:
+    name: tracker_rn_internal
+    driver: bridge
+  traefik_public:
+    external: true
+    name: agencia_ai_default
+
+volumes:
+  tracker_rn_pgdata:
